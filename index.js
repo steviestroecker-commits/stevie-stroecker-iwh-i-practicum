@@ -14,7 +14,34 @@ const PRIVATE_APP_ACCESS = process.env.HUBSPOT_ACCESS_TOKEN;
 const OBJECT_TYPE = process.env.HUBSPOT_OBJECT_TYPE;
 // TODO: ROUTE 1 - Create a new app.get route for the homepage to call your custom object data. Pass this data along to the front-end and create a new pug template in the views folder.
 
-// * Code for Route 1 goes here
+app.get('/', async (req, res) => {
+    const books = `https://api.hubapi.com/crm/v3/objects/${OBJECT_TYPE}`;
+
+    const headers = {
+        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`
+    };
+
+    try {
+        const response = await axios.get(books, {
+            headers,
+            params: {
+                properties: 'name,author,genre',
+                limit: 100
+            }
+        });
+
+        const data = response.data.results;
+
+        res.render('homepage', {
+            title: 'Books | Integrating With HubSpot I Practicum',
+            data
+        });
+    } catch (error) {
+        console.error('Error retrieving books:', error.message);
+        res.status(500).send('Unable to retrieve books.');
+    }
+});
+
 
 // TODO: ROUTE 2 - Create a new app.get route for the form to create or update new custom object data. Send this data along in the next route.
 
