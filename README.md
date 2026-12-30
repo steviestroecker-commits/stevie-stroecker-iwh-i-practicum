@@ -1,6 +1,6 @@
-# The Reading Room
+# HubSpot Integration I: Foundations Practicum — The Reading Room
 
-The Reading Room is a small web app for browsing a book collection and adding titles to it. HubSpot stores each book as a record in the **Books** custom object.
+For my practicum, I created The Reading Room: a small web app for browsing a book collection and adding titles to it. HubSpot stores each book as a record in the **Books** custom object.
 
 The homepage shows up to 100 books at a time. Select **Add to this table**, enter the title, author, and genre, then select **Add Book**. Once HubSpot saves the record, the app returns to the homepage and fetches the collection again.
 
